@@ -1,0 +1,31 @@
+INCIDENT REPORT - Unauthorized SSH access
+Host: blueshield | Date: Dec 17 | Analyst: Luis R.
+
+SUMMARY
+Two external IPs attempted SSH access without authorization.
+One of them (185.220.101.45) successfully logged in as "admin" at 09:55:43.
+
+TIMELINE
+09:54:09 - 09:55:04  45.155.205.233 - 25 failed attempts against non-existent users
+                     (root, test, backup, admin, luis). No success.
+09:55:06 - 09:55:40  185.220.101.45 - 18 failed attempts against valid user "admin",
+                     one every 2 seconds (automated).
+09:55:43             185.220.101.45 - SUCCESSFUL LOGIN as "admin". Password unknown.
+
+EVIDENCE
+Dec 17 09:55:43 blueshield sshd[6537]: Accepted password for admin from 185.220.101.45 port 51515 ssh2
+
+ANALYSIS
+- 45.155.205.233: username guessing (MITRE T1110 - Brute Force).
+- 185.220.101.45: targeted brute force on one valid account (MITRE T1110.001 - Password Guessing).
+- The second attack began 2 seconds after the first ended. Possible coordinated
+  activity; not confirmed.
+
+RECOMMENDATIONS
+1. Block 185.220.101.45 and 45.155.205.233 at the firewall.
+2. Disable or reset the "admin" account immediately.
+3. Review all activity by "admin" after 09:55:43 to check whether any
+   malicious commands or scripts were executed.
+4. Switch SSH to key-based authentication and disable password login.
+
+End of report
