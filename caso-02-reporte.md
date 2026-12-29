@@ -1,4 +1,4 @@
-# Caso 01: Phishing con factura falsa (simulado)
+# Caso 02: Phishing con factura falsa (simulado)
 
 > Caso de práctica con empresa, usuarios, dominios y registros ficticios, resuelto con guía. Los enlaces, dominios sospechosos e IP están escritos con `hxxp` y `[.]` para que no se puedan abrir por accidente.
 
